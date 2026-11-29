@@ -1,0 +1,47 @@
+{
+  "protocol": "C",
+  "drop_pct": 10,
+  "horizon": 60,
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "budgets": [
+    0.1,
+    0.2,
+    0.3
+  ],
+  "filters": [
+    0.8,
+    0.9,
+    0.95
+  ],
+  "oos_days": 1401,
+  "positive_days": 764,
+  "events": 11,
+  "threshold_selection_counts": {
+    "validated": 51,
+    "always_off_optimum": 33
+  },
+  "reference": {
+    "uploaded_positive_states": 686,
+    "recomputed_positive_states": 693,
+    "labeled_days": 3534
+  },
+  "sha256": {
+    "btc_usd_2015_2024.csv": "be47a8815429bfbcc9b8357b1fc3981ab1f461549398d1553a667aaf80da5bb5",
+    "lppls_rolling_results_z_etykietami_baniek.csv": "b0ce6b2456c772ef298b29b51adb9663a9a004b21d17bac1fac953b6bc69dc63",
+    "13_bubble_reference_daily_corrected.csv": "3150ddeba3f672482d0b4964385892ef7b53e9dafe052bcf33b302164051aa8e",
+    "13_bubble_reference_daily.csv": "79be84280bc56f3c98f1ddffa85995cea3d32fe77f71d5679b73ec8869dddb72"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.1.3",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.8"
+  }
+}

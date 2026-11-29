@@ -17,21 +17,15 @@ Install from repository root:
 pip install -e ".[research,test]"
 ```
 
-Supply the authentic frozen `btc_usd_2015_2024.csv` (3653 daily closes),
-`lppls_rolling_results.csv` (all 107240 windows, including rejected fits),
-and the corrected reference `13_wyniki_bubble/13_bubble_reference_daily.csv`
-from notebook 13, using the same prices. If the complete fit archive has a
-different name, pass that path explicitly. Do not assume the CSV currently
-tracked in GitHub is equivalent: the input audit checks the actual counts,
-schema and coverage. Prices and corrected reference are not tracked here.
+Supply the authentic frozen `btc_usd_2015_2024.csv` (3653 daily closes) and `lppls_rolling_results_z_etykietami_baniek.csv` (all 107240 windows, including rejected fits). `lppls_rolling_results.csv` is also accepted as a filename by notebook 21. The notebook regenerates the corrected sampled-BSADF reference from the same prices using the corrected notebook 13 algorithm (199 replications; 693 positive daily states, 3534 labeled days). The supplied old BSADF CSV contained 686 positive daily states, so do not reuse it for protocol C. The large raw inputs are not added to the repository.
 
-Run `21_Unified_Chapter5_Seven_Methods.ipynb` or:
+Run `21_Unified_Chapter5_Seven_Methods.ipynb`. To run the script directly after regenerating the reference:
 
 ```bash
 python scripts/run_chapter5_unified.py \
   --prices btc_usd_2015_2024.csv \
-  --fits lppls_rolling_results.csv \
-  --reference 13_wyniki_bubble/13_bubble_reference_daily.csv \
+  --fits lppls_rolling_results_z_etykietami_baniek.csv \
+  --reference 13_wyniki_bubble/13_bubble_reference_daily_corrected.csv \
   --out 21_wyniki_chapter5
 ```
 
@@ -68,8 +62,4 @@ does not by itself prove identity with the original archive.
 
 The three budgets and three LPPLS filter settings are sensitivity parameters,
 not alternative future-decline tasks. The scripts produce PNGs from actual
-forecasts, not from hard-coded historical table values. They have not yet
-been run end-to-end on the frozen inputs: these are missing in the repository.
-Until that run is completed, do not report new protocol C numbers or present
-A/B outputs as controlled C results. Existing years were repeatedly inspected;
-this is not an untouched holdout. BSADF is a sampled approximation to PSY.
+forecasts, not from hard-coded historical table values. The real-data run was completed locally on 2026-11-29 using the supplied frozen inputs and a standalone implementation of the same protocol; the modular GitHub runner was updated to address CatBoost/scikit-learn compatibility and the old BSADF reference. The repository contains compact audited aggregate results under `results/chapter5_protocol_c/`; the manuscript and separate reproducibility archive contain the full per-date predictions and newly rendered PNGs. All 84 validation budgets, common date/target vectors and confusion totals were checked. Existing years were repeatedly inspected; this is not an untouched holdout. BSADF is a sampled approximation to PSY.
