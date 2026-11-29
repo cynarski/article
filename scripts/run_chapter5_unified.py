@@ -81,6 +81,13 @@ def validate_inputs(prices_path, fits_path, reference_path):
     if "price" not in ref or not np.allclose(p.price, ref.price, rtol=1e-10, atol=1e-8):
         raise ValueError("Reference prices differ from supplied frozen closes")
     bsadf_asof_features(ref)  # rejects future reference timestamps
+    if ref.bubble_state_gsadf.count() != 3534 or ref.bubble_state_gsadf.sum() != 693:
+        raise ValueError("Reference is not the corrected 199-repetition BSADF archive; rerun notebook 13")
+    expected_windows = {(expected[s], expected[s+length-1])
+                        for s in range(0,len(expected)-29,5)
+                        for length in range(30,min(180,len(expected)-s)+1)}
+    if set(zip(pd.to_datetime(fits.win_start),pd.to_datetime(fits.win_end))) != expected_windows:
+        raise ValueError("Raw LPPLS window grid differs from expected archive")
     return p, fits, ref
 
 def daily_data(prices, fits, reference, r2):
@@ -143,10 +150,12 @@ def score_model(name, train, val, test):
     steps = [SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True)]
     if name == "LogisticRegression":
         steps.append(StandardScaler())
-    model = make_pipeline(*steps, factories[name](**PARAMS[name]))
+    preprocess = make_pipeline(*steps)
     cols = PRICE + LPPLS
-    model.fit(train[cols], train.target)
-    return tuple(model.predict_proba(part[cols])[:,1] for part in (val,test))
+    X = preprocess.fit_transform(train[cols])
+    model = factories[name](**PARAMS[name])
+    model.fit(X, train.target)
+    return tuple(model.predict_proba(preprocess.transform(part[cols]))[:,1] for part in (val,test))
 
 def metrics(part):
     y, a, s = part.target.to_numpy(), part.alarm.to_numpy(), part.score.to_numpy()
